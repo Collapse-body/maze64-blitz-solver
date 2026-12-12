@@ -2,7 +2,7 @@ import os
 
 # Bidirectional BFS. Frontiers are Python big-int bitsets (one bit per cell,
 # wall-padded columns), so a whole BFS layer expands with a few C-level
-# shifts/ors. If after 24 layers both frontiers are still tiny (corridor /
+# shifts/ors. If after 16 layers both frontiers are still tiny (corridor /
 # serpentine mazes), switch to a flat cell-by-cell bidirectional BFS, which
 # is cheaper when the frontier is only a cell or two wide.
 table = bytes.maketrans(b".SE#", b"1110")
@@ -38,7 +38,7 @@ for name in os.listdir("/input"):
                 ans = ds + de
                 break
             fe &= avail; avail ^= fe
-            if ds == 24 and total > 6000 and fs.bit_count() + fe.bit_count() <= 10:
+            if ds == 16 and total > 6000 and fs.bit_count() + fe.bit_count() <= 10:
                 # Corridor-like maze: finish with flat bidirectional BFS.
                 visited = openm ^ avail
                 vs = sb; rem = visited ^ sb; f = sb
